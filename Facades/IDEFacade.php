@@ -84,7 +84,7 @@ class IDEFacade extends AbstractHttpFacade
                 "codiware.markdown" => [
                     "INCLUDES.MARKIAN_JS" => $baseUriPath . "vendor/axenox/markian/dist/markian.min.js",
                     "INCLUDES.MARKIAN_CSS" => $baseUriPath . "vendor/axenox/markian/dist/markian.css",
-                    "INCLUDES.MERMAID_JS" => $baseUriPath . "vendor/exface/core/Facades/AbstractAjaxFacade/js/mermaid/mermaid.min.js",
+                    "INCLUDES.PELE_JS" => $baseUriPath . "vendor/npm-asset/pele/dist/pele.global.js",
                     "INCLUDES.PREVIEW_CSS" => [
                         "npm-asset/github-markdown-css/github-markdown.css",
                         "exface/core/Facades/DocsFacade/template.css"
