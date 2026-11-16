@@ -80,6 +80,8 @@ class IDEFacade extends AbstractHttpFacade
             'URL_TO_NPM' => '/vendor/npm-asset',
             'BASE_FOLDER' => $vendorFolder,
             'CACHE_BUST' => $assetVersion,
+            'GIT.ALLOW_BRANCH_URL_PARAMETER' => true,
+            'GIT.ALLOW_WORKTREE_URL_PARAMETER' => true,
             "EXTENSIONS.CONFIG" => [
                 "codiware.markdown" => [
                     "INCLUDES.MARKIAN_JS" => $baseUriPath . "vendor/axenox/markian/dist/markian.min.js",
@@ -94,8 +96,8 @@ class IDEFacade extends AbstractHttpFacade
             ]
         ];
         
-        if (StringDataType::startsWith($pathInFacade, 'codiware/repo/')) {
-            $appAlias = StringDataType::substringBefore(StringDataType::substringAfter($pathInFacade, 'codiware/repo/'), '/', '');
+        if (preg_match('#^codiware/(?:worktrees/[^/]+/)?repo/([^/]+)#', $pathInFacade, $repoMatch) === 1) {
+            $appAlias = $repoMatch[1];
             if ($appAlias === '') {
                 throw new HttpFacadeRoutingError($request, 'No app alias specified in URL - expected format: /api/ide/codiware/repo/{appAlias}/...');
             }
@@ -135,7 +137,12 @@ class IDEFacade extends AbstractHttpFacade
                 $this->buildCodiwareConsolePresets($appAlias),
                 (array) ($config['CONSOLE.PRESETS'] ?? [])
             );
-            $request = $request->withUri($request->getUri()->withPath(str_replace($appAlias, $appFolder, $request->getUri()->getPath())));
+            $request = $request->withUri($request->getUri()->withPath(preg_replace(
+                '#(/repo/)' . preg_quote($appAlias, '#') . '(?=/|$)#',
+                '${1}' . $appFolder,
+                $request->getUri()->getPath(),
+                1
+            )));
         }
         
         $factory = new HttpFactory();
