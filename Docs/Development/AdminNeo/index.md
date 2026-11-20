@@ -10,6 +10,8 @@ Other Markdown widgets and editors retain their existing Mermaid renderer.
 The schema plugin keeps table filtering, relation depth, table actions,
 relationship navigation and svg-pan-zoom controls. Pele colors inherit AdminNeo's
 theme through CSS variables. Its layout differs from Mermaid.js.
+The zoom controls load `npm-asset/svg-pan-zoom/dist/svg-pan-zoom.min.js` from
+the IDE's Composer dependency, not a bundled Core asset.
 Table cards use AdminNeo's table header, row borders and hover/selection colors,
 with a smaller rendering font for more compact rows.
 Relation depth defaults to 1, including when opening a schema from a table tab.

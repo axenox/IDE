@@ -464,7 +464,7 @@ class AdminneoAPI extends InclusionAPI implements SqlAdminApiInterface
             'config' => $config,
             'serviceTitle' => 'SQL Admin',
             'peleUrl' => $basePath . 'vendor/npm-asset/pele/dist/pele.global.js',
-            'svgPanZoomUrl' => $basePath . 'vendor/exface/core/Facades/AbstractAjaxFacade/js/svg-pan-zoom.min.js'
+            'svgPanZoomUrl' => $basePath . 'vendor/npm-asset/svg-pan-zoom/dist/svg-pan-zoom.min.js'
         ];
     }
 
