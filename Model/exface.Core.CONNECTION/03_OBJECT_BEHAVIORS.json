@@ -160,7 +160,7 @@
         {
             "_EXPORT_SUMMARY": "AI SQL assistant in SQL admin",
             "CREATED_ON": "2024-12-13 22:09:40",
-            "MODIFIED_ON": "2026-05-13 13:05:28",
+            "MODIFIED_ON": "2026-11-30 11:25:30",
             "CREATED_BY_USER": "0x31000000000000000000000000000000",
             "MODIFIED_BY_USER": "0x31000000000000000000000000000000",
             "UID": "0x11ef9ac692a5712e9ac6025041000001",
@@ -173,12 +173,12 @@
                 "add_sidebar": {
                     "object_alias": "exface.Core.CONNECTION",
                     "width": "342px",
-                    "caption": "AI SQL assistant",
                     "collapsed": false,
                     "widgets": [
                         {
                             "widget_type": "axenox.GenAI.AIChat",
                             "agent_alias": "axenox.IDE.sql_admin_assistant",
+                            "caption": "AI SQL assistant",
                             "attribute_alias": "UID",
                             "intro_message": [
                                 "// Multiline text delimited by `\n`",
